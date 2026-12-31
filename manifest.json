@@ -1,0 +1,39 @@
+{
+  "id": "obsidian-vault-import",
+  "name": "Obsidian → Tau 同步",
+  "version": "0.1.0",
+  "description": "把 Obsidian 知识库或文件夹同步到 Tau 项目：目录树对齐、附件上传、变更预览与同步进度。",
+  "permissions": [
+    "projects:read",
+    "projects:write",
+    "documents:read",
+    "documents:write"
+  ],
+  "categories": [
+    "page"
+  ],
+  "formatVersion": 4,
+  "platform": "portable",
+  "targets": {
+    "desktop": {
+      "minAppVersion": "0.79.3"
+    }
+  },
+  "apiVersion": 1,
+  "kind": "plugin",
+  "format": "cjs",
+  "main": "main.js",
+  "profile": "desktop-v1",
+  "backend": {
+    "entry": "backend.js",
+    "runtime": "node",
+    "apiVersion": 1,
+    "scope": "workspace",
+    "activation": "workspace-ready",
+    "lifetime": "persistent",
+    "reason": "读取用户指定的 Obsidian Vault Markdown，并按用户确认写入 Tau 项目文档。",
+    "systemAccess": [
+      "filesystem"
+    ]
+  }
+}
